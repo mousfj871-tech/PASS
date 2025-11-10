@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM PASS</title>
+    <style>
+        /* === VARIABLES & THÈME SOMBRE === */
+        :root {
+            --bg-color: #1a1a1b;
+            --bg-secondary: #272729;
+            --bg-tertiary: #3a3a3c;
+            --text-color: #d7dadc;
+            --text-muted: #818384;
+            --primary-color: #4a90e2;
+            --primary-hover: #5aa1f2;
+            --green: #4caf50;
+            --red: #f44336;
+            --orange: #ff9800;
+            --border-color: #4b4b4b;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === RESET & GLOBAL === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 16px;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        #app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 2.2rem; color: var(--primary-color); }
+        h2 { font-size: 1.8rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.4rem; color: var(--primary-hover); }
+
+        p { margin-bottom: 1rem; }
+        a { color: var(--primary-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* === NAVIGATION === */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 1rem;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            margin: 0 0.25rem;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-color);
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* === VUES (CONTENEURS) === */
+        main {
+            flex-grow: 1;
+            padding: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === COMPOSANTS COMMUNS === */
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-tertiary);
+            color: var(--text-color);
+        }
+        .btn-secondary:hover { background-color: #555; }
+
+        .btn-danger {
+            background-color: var(--red);
+            color: white;
+        }
+        .btn-danger:hover { background-color: #d32f2f; }
+
+        .btn-success {
+            background-color: var(--green);
+            color: white;
+        }
+        .btn-success:hover { background-color: #388e3c; }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.25rem;
+            color: var(--text-muted);
+        }
+        .btn-icon:hover { color: var(--text-color); }
+        .btn-icon-danger:hover { color: var(--red); }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        input[type="file"] {
+            padding: 0.5rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            background-color: var(--bg-tertiary);
+        }
+
+        .checkbox-item {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            margin: 0.1rem 0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .checkbox-item:hover {
+            background-color: var(--bg-color);
+        }
+        .checkbox-item input {
+            margin-right: 0.75rem;
+            accent-color: var(--primary-color);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .capsule {
+            display: inline-block;
+            padding: 0.2em 0.6em;
+            font-size: 0.85em;
+            font-weight: 700;
+            line-height: 1;
+            color: #fff;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+            background-color: var(--primary-color);
+            margin-left: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: var(--bg-tertiary);
+        }
+        tbody tr:nth-child(odd) {
+            background-color: var(--bg-secondary);
+        }
+        tbody tr:hover {
+            background-color: var(--bg-tertiary);
+        }
+        
+        /* === VUE ACCUEIL (QUIZ SETUP) === */
+        #home-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        #home-stats .stat-item {
+            padding: 1rem;
+        }
+        #home-stats .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-hover);
+        }
+        #home-stats .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        #chapter-filter-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        #chapter-filter-controls button {
+            flex-grow: 1;
+            padding: 0.5rem;
+        }
+
+        /* === VUE QUIZ === */
+        #quiz-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        #quiz-progress-bar-container {
+            flex-grow: 1;
+            height: 10px;
+            background-color: var(--bg-tertiary);
+            border-radius: 5px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+        #quiz-progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        .qcm-question-container {
+            margin-bottom: 1.5rem;
+        }
+        .qcm-question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .qcm-question-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .qcm-item {
+            display: block;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+            position: relative;
+        }
+        .qcm-item:hover {
+            border-color: var(--primary-color);
+        }
+        .qcm-item input[type="checkbox"] {
+            display: none;
+        }
+        .qcm-item-letter {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+        .qcm-item-text {
+            display: inline;
+        }
+
+        /* Styles de correction */
+        .qcm-item.selected {
+            border-color: var(--primary-hover);
+            background-color: #2a3a50;
+        }
+        .qcm-item.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .qcm-item.correct {
+            border-color: var(--green);
+            background-color: #1e361f;
+        }
+        .qcm-item.incorrect {
+            border-color: var(--red);
+            background-color: #3a1e1e;
+        }
+        .qcm-item.missed {
+            border-color: var(--orange);
+            background-color: #3a301e;
+        }
+        
+        .correction-icon {
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .correct .correction-icon { color: var(--green); }
+        .incorrect .correction-icon { color: var(--red); }
+        .missed .correction-icon { color: var(--orange); }
+
+
+        .explanation {
+            background-color: var(--bg-tertiary);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        .explanation-item {
+            margin-top: 0.5rem;
+            padding-left: 0.5rem;
+            border-left: 3px solid var(--border-color);
+        }
+        .explanation-item.correct { border-left-color: var(--green); }
+        .explanation-item.incorrect { border-left-color: var(--red); }
+        .explanation-item.missed { border-left-color: var(--orange); }
+
+
+        #quiz-action-area {
+            margin-top: 1.5rem;
+            text-align: center;
+            /* Flexbox pour aligner les boutons Retour et Valider */
+            display: flex; 
+            justify-content: center;
+            gap: 1rem;
+        }
+        #quiz-action-btn {
+            width: 250px;
+            font-size: 1.2rem;
+            padding: 0.8rem 1.5rem;
+        }
+        #quiz-back-btn { /* Style spécifique pour le bouton de retour */
+            width: 150px;
+            font-size: 1.1rem;
+            padding: 0.8rem 1rem;
+        }
+        #quiz-result-feedback {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        /* === VUE RÉSULTATS === */
+        #results-summary {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        #results-score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+        /* === NOUVEAU (Responsive pour les boutons de résultat) === */
+        #results-buttons {
+            text-align: center; 
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        #results-buttons .btn {
+            flex-grow: 1;
+            min-width: 200px;
+        }
+        /* === FIN NOUVEAU === */
+
+        #results-details-container .qcm-item {
+            cursor: default;
+        }
+        #results-details-container .qcm-item.selected {
+            background-color: var(--bg-secondary); /* Reset */
+        }
+
+        /* === VUE ERREURS & BANQUE === */
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background-color: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+        }
+        .filter-controls .form-group {
+            flex-grow: 1;
+            min-width: 200px;
+            margin-bottom: 0;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .error-question-text {
+            font-style: italic;
+            color: var(--text-muted);
+            max-width: 400px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+        }
+
+        /* === TOAST / NOTIFICATIONS === */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background-color: var(--bg-tertiary);
+            color: var(--text-color);
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateX(100%);
+            animation: slideIn 0.5s forwards, fadeOut 0.5s 3.5s forwards;
+            border-left: 5px solid var(--primary-color);
+        }
+        .toast.success { border-left-color: var(--green); }
+        .toast.error { border-left-color: var(--red); }
+        .toast.undo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .toast-undo-btn {
+            margin-left: 1rem;
+            background: none;
+            border: none;
+            color: var(--primary-hover);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateX(0); }
+            }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100%); }
+        }
+        
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            main { padding: 1rem; }
+            .card { padding: 1rem; }
+            
+            nav {
+                justify-content: space-around;
+                padding: 0.5rem;
+            }
+            .nav-btn {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.25rem;
+                margin: 0;
+                flex-grow: 1;
+                text-align: center;
+            }
+            
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            #quiz-status-bar {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+            #quiz-progress-bar-container {
+                width: 100%;
+                margin: 0;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+            #quiz-action-area {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            #quiz-action-btn, #quiz-back-btn {
+                width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <nav>
+            <button class="nav-btn" data-view="home">🏠 Accueil</button>
+            <button class="nav-btn" data-view="errors">🎯 Erreurs</button>
+            <button class="nav-btn" data-view="bank">💾 Banque</button>
+            <button class="nav-btn" data-view="settings">⚙️ Paramètres</button>
+        </nav>
+
+        <main>
+            <div id="view-home" class="view active">
+                <h1>Tableau de bord</h1>
+                
+                <div class="card" id="home-stats">
+                    <div class="stat-item">
+                        <div id="stat-total-qcm" class="stat-value">0</div>
+                        <div class="stat-label">QCM en banque</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-total-sessions" class="stat-value">0</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-global-avg" class="stat-value">N/A</div>
+                        <div class="stat-label">Moyenne globale</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-total-errors" class="stat-value">0</div>
+                        <div class="stat-label">Erreurs uniques</div>
+                    </div>
+                </div>
+
+                <div class="grid-container">
+                    <div class="card">
+                        <h2>🚀 Lancer un Quiz</h2>
+                        <div class="form-group">
+                            <label for="quiz-chapters">Chapitres</label>
+                            <input type="text" id="chapter-search" placeholder="Filtrer les chapitres...">
+                            <div id="chapter-filter-controls">
+                                <button class="btn btn-secondary" id="btn-select-all-chapters">Tous</button>
+                                <button class="btn btn-secondary" id="btn-select-none-chapters">Aucun</button>
+                            </div>
+                            <div class="checkbox-group" id="quiz-chapters-list">
+                                </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="quiz-acc-year">Année ACC</label>
+                            <select id="quiz-acc-year">
+                                <option value="">Toutes</option>
+                                </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quiz-question-count">Nombre de questions</label>
+                            <input type="number" id="quiz-question-count" value="20" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="quiz-mode">Mode</label>
+                            <select id="quiz-mode">
+                                <option value="exam">🎓 Examen (Correction à la fin)</option>
+                                <option value="practice">📚 Pratique (Correction directe)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-item" for="quiz-shuffle">
+                                <input type="checkbox" id="quiz-shuffle" checked>
+                                Mélanger les questions
+                            </label>
+                        </div>
+                        <button class="btn" id="btn-start-quiz" style="width: 100%;">Lancer le Quiz</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>🧠 Entraînement Ciblé</h2>
+                        <p>Revoyez automatiquement les questions sur lesquelles vous faites le plus d'erreurs.</p>
+                        <div class="form-group">
+                            <label for="targeted-chapters">Limiter aux chapitres</label>
+                            <select id="targeted-chapters">
+                                <option value="">Tous les chapitres</option>
+                                </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="targeted-question-count">Nombre de questions max</label>
+                            <input type="number" id="targeted-question-count" value="20" min="1">
+                        </div>
+                        <button class="btn btn-success" id="btn-start-targeted-quiz" style="width: 100%;">Lancer l'entraînement</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-quiz" class="view">
+                <div id="quiz-status-bar">
+                    <div id="quiz-title">Quiz en cours...</div>
+                    <div id="quiz-progress-bar-container">
+                        <div id="quiz-progress-bar"></div>
+                    </div>
+                    <div id="quiz-progress-text">1 / 20</div>
+                    <div id="quiz-score-current">Score: 0.00 / 0.00</div>
+                    </div>
+
+                <div class="card">
+                    <div id="quiz-question-container">
+                        <div class="qcm-question-header">
+                            <h2 class="qcm-question-title" id="qcm-question-text">Chargement...</h2>
+                            <span class="capsule" id="qcm-question-acc"></span>
+                        </div>
+                        <div class="qcm-question-chapter" id="qcm-question-chapter" style="color: var(--text-muted); margin-bottom: 1rem;"></div>
+                        
+                        <div id="qcm-options-container">
+                            </div>
+                    </div>
+
+                    <div id="qcm-correction-container" style="display: none;">
+                        <h3 id="quiz-result-feedback"></h3>
+                        <div class="explanation" id="qcm-explanation-general"></div>
+                        <div id="qcm-explanations-items">
+                            </div>
+                    </div>
+
+                    <div id="quiz-action-area">
+                        <button class="btn btn-secondary" id="quiz-back-btn" style="width: 150px; display: none;">
+                            ↩️ Retour
+                        </button>
+                        <button class="btn" id="quiz-action-btn">Valider</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-results" class="view">
+                <div class="card">
+                    <h2>Résultats de la Session</h2>
+                    <div id="results-summary">
+                        <h3>Score Final</h3>
+                        <div id="results-score">100%</div>
+                        <div id="results-score-details">(20.00 / 20.00) - 20/20 bonnes réponses</div>
+                    </div>
+                    <div id="results-buttons">
+                        <button class="btn btn-secondary" id="btn-print-results">🖨️ Imprimer / Exporter PDF</button>
+                        <button class="btn btn-success" id="btn-export-session-errors">💾 Exporter les erreurs (JSON)</button>
+                        <button class="btn" id="btn-back-to-home">🏠 Retour à l'accueil</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2>Détail des réponses</h2>
+                    <div id="results-details-container">
+                        </div>
+                </div>
+            </div>
+
+            <div id="view-errors" class="view">
+                <h2>📊 Mes Erreurs</h2>
+                <div class="card">
+                    <div class="filter-controls">
+                        <div class="form-group">
+                            <label for="error-filter-chapter">Filtrer par chapitre</label>
+                            <select id="error-filter-chapter">
+                                <option value="">Tous les chapitres</option>
+                                </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="error-filter-text">Rechercher</label>
+                            <input type="text" id="error-filter-text" placeholder="Texte de la question...">
+                        </div>
+                        <div class="form-group">
+                            <label for="error-sort">Trier par</label>
+                            <select id="error-sort">
+                                <option value="frequency">Fréquence (décroissante)</option>
+                                <option value="recent">Plus récentes</option>
+                                <option value="alpha">Alphabétique (chapitre)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="errors-table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Chapitre</th>
+                                    <th>Fréq.</th>
+                                    <th>Dernière vue</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="errors-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-bank" class="view">
+                <h2>💾 Gestion de la Banque</h2>
+                
+                <div class="grid-container">
+                    <div class="card">
+                        <h3>📥 Importer des QCM</h3>
+                        <div class="form-group">
+                            <label for="import-csv-file">Fichier CSV (séparateur point-virgule)</label>
+                            <input type="file" id="import-csv-file" accept=".csv">
+                        </div>
+                        <div class="form-group">
+                            <label for="import-mode">Mode d'import</label>
+                            <select id="import-mode">
+                                <option value="add">Ajouter à la banque existante</option>
+                                <option value="replace">Remplacer la banque actuelle</option>
+                            </select>
+                        </div>
+                        <button class="btn" id="btn-import-csv">Importer le CSV</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>📦 Banque de Données</h3>
+                        <p>Sauvegardez ou restaurez l'intégralité de votre banque de QCM.</p>
+                        <button class="btn btn-success" id="btn-export-bank">Exporter la banque (JSON)</button>
+                        
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label for="import-bank-file">Importer une banque (JSON)</label>
+                            <input type="file" id="import-bank-file" accept=".json">
+                        </div>
+                        <button class="btn btn-secondary" id="btn-import-bank">Restaurer la banque</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Historique des Imports</h3>
+                    <div class="table-container">
+                        <table id="import-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Nom Fichier</th>
+                                    <th>Mode</th>
+                                    <th>QCM Ajoutés</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="import-history-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-settings" class="view">
+                <h2>⚙️ Paramètres & Données</h2>
+                
+                <div class="grid-container">
+                    <div class="card">
+                        <h3>Progression Utilisateur</h3>
+                        <p>Sauvegardez ou restaurez votre progression (stats et erreurs).</p>
+                        <button class="btn btn-success" id="btn-export-progress">Exporter la progression (JSON)</button>
+                        
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label for="import-progress-file">Importer une progression (JSON)</label>
+                            <input type="file" id="import-progress-file" accept=".json">
+                        </div>
+                        <button class="btn btn-secondary" id="btn-import-progress">Restaurer la progression</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Espace de Stockage Local</h3>
+                        <p>Votre banque et votre progression sont sauvegardées dans votre navigateur.</p>
+                        <div id="storage-gauge-container">
+                            <div id="storage-gauge-bar" style="height: 20px; background-color: var(--bg-tertiary); border-radius: 5px; overflow: hidden;">
+                                <div id="storage-gauge-fill" style="width: 0%; height: 100%; background-color: var(--primary-color);"></div>
+                            </div>
+                            <div id="storage-gauge-text" style="text-align: center; margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                                0.00 Mo / 5.00 Mo utilisés
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="border-color: var(--red);">
+                    <h3 style="color: var(--red);">Zone de Danger</h3>
+                    <p>Ces actions sont irréversibles. Soyez prudent.</p>
+                    <button class="btn btn-danger" id="btn-delete-all-errors">Supprimer toutes les erreurs</button>
+                    <button class="btn btn-danger" id="btn-delete-all-bank" style="margin-left: 1rem;">Supprimer toute la banque</button>
+                    <button class="btn btn-danger" id="btn-delete-all-data" style="margin-left: 1rem; background-color: #a00;">🚨 TOUT EFFACER</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // ==========================================================
+        // === 1. MODULE DB (LocalStorage Management)
+        // ==========================================================
+        const DB = {
+            KEYS: {
+                BANK: 'qcmPassBank_v1',
+                PROGRESS: 'qcmPassProgress_v1',
+                IMPORTS: 'qcmPassImports_v1',
+                UNDO_BANK: 'qcmPassUndoBank_v1'
+            },
+            
+            // --- Getters ---
+            getBank: () => {
+                try {
+                    return JSON.parse(localStorage.getItem(DB.KEYS.BANK) || '[]');
+                } catch (e) {
+                    console.error("Erreur lecture banque:", e);
+                    return [];
+                }
+            },
+            getProgress: () => {
+                try {
+                    const defaultProgress = {
+                        schemaVersion: 1,
+                        totalSessions: 0,
+                        totalScore: 0,
+                        totalQuestions: 0,
+                        chapterStats: {}, // { "UE1": { best: 0, last: 0, total: 0, count: 0 } }
+                        errors: [] // { id, qText, chap, count, lastSeen, consecutiveSuccess }
+                    };
+                    const stored = localStorage.getItem(DB.KEYS.PROGRESS);
+                    return stored ? { ...defaultProgress, ...JSON.parse(stored) } : defaultProgress;
+                } catch (e) {
+                    console.error("Erreur lecture progression:", e);
+                    return defaultProgress;
+                }
+            },
+            getImportHistory: () => {
+                try {
+                    return JSON.parse(localStorage.getItem(DB.KEYS.IMPORTS) || '[]');
+                } catch (e) {
+                    console.error("Erreur lecture historique imports:", e);
+                    return [];
+                }
+            },
+
+            // --- Setters ---
+            saveBank: (bankData) => {
+                try {
+                    localStorage.setItem(DB.KEYS.BANK, JSON.stringify(bankData));
+                    return true;
+                } catch (e) {
+                    console.error("Erreur sauvegarde banque:", e);
+                    App.showToast("Erreur: Espace de stockage plein.", "error");
+                    return false;
+                }
+            },
+            saveProgress: (progressData) => {
+                try {
+                    localStorage.setItem(DB.KEYS.PROGRESS, JSON.stringify(progressData));
+                    return true;
+                } catch (e) {
+                    console.error("Erreur sauvegarde progression:", e);
+                    App.showToast("Erreur: Espace de stockage plein.", "error");
+                    return false;
+                }
+            },
+            saveImportHistory: (historyData) => {
+                try {
+                    localStorage.setItem(DB.KEYS.IMPORTS, JSON.stringify(historyData));
+                    return true;
+                } catch (e) {
+                    console.error("Erreur sauvegarde historique imports:", e);
+                    return false;
+                }
+            },
+            
+            // --- Actions ---
+            clearBank: () => DB.saveBank([]),
+            clearProgress: () => localStorage.removeItem(DB.KEYS.PROGRESS),
+            clearImportHistory: () => DB.saveImportHistory([]),
+            clearAll: () => {
+                Object.values(DB.KEYS).forEach(key => localStorage.removeItem(key));
+            },
+            
+            // --- Undo ---
+            saveUndoState: (data) => {
+                try {
+                    localStorage.setItem(DB.KEYS.UNDO_BANK, JSON.stringify(data));
+                } catch (e) { /* tant pis pour l'undo si plein */ }
+            },
+            restoreUndoState: () => {
+                const undoData = localStorage.getItem(DB.KEYS.UNDO_BANK);
+                if (undoData) {
+                    DB.saveBank(JSON.parse(undoData));
+                    localStorage.removeItem(DB.KEYS.UNDO_BANK);
+                    return true;
+                }
+                return false;
+            },
+            clearUndoState: () => localStorage.removeItem(DB.KEYS.UNDO_BANK),
+            
+            // --- Storage Gauge ---
+            updateStorageGauge: () => {
+                let total = 0;
+                for (let x in localStorage) {
+                    if (localStorage.hasOwnProperty(x)) {
+                        total += (localStorage[x].length * 2); // 2 bytes per char
+                    }
+                }
+                const totalMB = total / (1024 * 1024);
+                const maxMB = 5; // Limite typique
+                const percent = Math.min(100, (totalMB / maxMB) * 100);
+                
+                const fill = document.getElementById('storage-gauge-fill');
+                const text = document.getElementById('storage-gauge-text');
+                if (fill) fill.style.width = `${percent}%`;
+                if (text) text.textContent = `${totalMB.toFixed(2)} Mo / ~${maxMB.toFixed(2)} Mo utilisés`;
+            }
+        };
+
+        // ==========================================================
+        // === 2. MODULE IMPORTER (CSV/JSON Parsing)
+        // ==========================================================
+        const Importer = {
+            // Hash simple pour la déduplication
+            simpleHash: (str) => {
+                let hash = 0;
+                for (let i = 0; i < str.length; i++) {
+                    const char = str.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash; // Convert to 32bit integer
+                }
+                return 'hash-' + Math.abs(hash).toString(16);
+            },
+            
+            // Parseur CSV basique (gère les guillemets simples)
+            parseCSV: (csvText) => {
+                const lines = csvText.replace(/\r/g, '').split('\n');
+                if (lines.length < 2) throw new Error("CSV vide ou invalide.");
+                
+                const headers = lines[0].split(';').map(h => h.trim());
+                const requiredHeaders = ['question', 'A', 'B', 'C', 'D', 'E', 'correct', 'chapitre'];
+                for (const h of requiredHeaders) {
+                    if (!headers.includes(h)) throw new Error(`En-tête CSV manquant: ${h}`);
+                }
+                
+                const qcmArray = [];
+                for (let i = 1; i < lines.length; i++) {
+                    if (lines[i].trim() === '') continue;
+                    
+                    const values = lines[i].split(';'); // Simpliste, ne gère pas les ';' dans les champs
+                    const qcm = {};
+                    
+                    headers.forEach((header, index) => {
+                        qcm[header] = values[index] ? values[index].trim() : '';
+                    });
+                    
+                    // Validation/Formatage
+                    if (!qcm.question || !qcm.correct || !qcm.chapitre) continue;
+                    qcm.correct = qcm.correct.split('|').map(c => c.trim().toUpperCase()).filter(Boolean);
+                    
+                    if (!qcm.id) {
+                        qcm.id = Importer.simpleHash(qcm.question + qcm.chapitre + (qcm.acc_annee || ''));
+                    }
+                    qcmArray.push(qcm);
+                }
+                return qcmArray;
+            },
+            
+            // Logique d'importation
+            processImport: (newQCMs, mode, fileName) => {
+                const currentBank = (mode === 'replace') ? [] : DB.getBank();
+                const originalBank = DB.getBank(); // Pour l'undo
+                const existingIds = new Set(currentBank.map(q => q.id));
+                let addedCount = 0;
+                
+                newQCMs.forEach(qcm => {
+                    if (!existingIds.has(qcm.id)) {
+                        currentBank.push(qcm);
+                        existingIds.add(qcm.id);
+                        addedCount++;
+                    }
+                });
+                
+                if (DB.saveBank(currentBank)) {
+                    // Sauver l'état précédent pour l'undo
+                    DB.saveUndoState(originalBank);
+                    
+                    // Mettre à jour l'historique
+                    const history = DB.getImportHistory();
+                    const importId = `import-${Date.now()}`;
+                    history.unshift({
+                        id: importId,
+                        date: new Date().toISOString(),
+                        file: fileName,
+                        mode: mode,
+                        count: addedCount,
+                        qcmIds: newQCMs.map(q => q.id) // IDs de cet import (pour l'annulation)
+                    });
+                    DB.saveImportHistory(history);
+                    
+                    App.showToast(
+                        `Import réussi: ${addedCount} QCM ajoutés.`, 
+                        "success", 
+                        true, // 'undo' flag
+                        importId // 'undo' ID
+                    );
+                    
+                    Renderer.renderAll();
+                }
+            },
+            
+            // Annuler un import
+            undoImport: (importId) => {
+                const history = DB.getImportHistory();
+                const importToUndo = history.find(h => h.id === importId);
+                
+                if (!importToUndo) {
+                    App.showToast("Impossible d'annuler: import non trouvé.", "error");
+                    return;
+                }
+                
+                let bank = DB.getBank();
+                if (importToUndo.mode === 'replace') {
+                    // Si on annule un "replace", on doit restaurer l'état d'avant
+                    if (!DB.restoreUndoState()) {
+                        App.showToast("Erreur: L'état d'annulation a expiré.", "error");
+                        return;
+                    }
+                } else {
+                    // Si on annule un "add", on retire juste les QCM de cet import
+                    const idsToKeep = new Set(importToUndo.qcmIds);
+                    bank = bank.filter(qcm => !idsToKeep.has(qcm.id));
+                    DB.saveBank(bank);
+                }
+                
+                // Retirer de l'historique
+                const newHistory = history.filter(h => h.id !== importId);
+                DB.saveImportHistory(newHistory);
+                
+                App.showToast("Importation annulée.", "success");
+                Renderer.renderAll();
+            }
+        };
+
+        // ==========================================================
+        // === 3. MODULE QUIZ (Game Logic)
+        // ==========================================================
+        const Quiz = {
+            currentQuiz: null, 
+            qcmHistory: [], // NOUVEAU: Historique des index de questions visitées
+            
+            start: (settings) => {
+                let allQCMs = DB.getBank();
+                let questions;
+
+                if (settings.isTargeted) {
+                    // --- Mode Entraînement Ciblé ---
+                    questions = Progression.getTargetedQuestions({
+                        chapter: settings.chapters[0] || null, 
+                        limit: settings.count
+                    });
+                    if (questions.length === 0) {
+                        App.showToast("Aucune erreur à cibler. Félicitations !", "success");
+                        return;
+                    }
+                } else {
+                    // --- Mode Normal ---
+                    // 1. Filtrer par chapitre
+                    if (settings.chapters.length > 0) {
+                        const chapterSet = new Set(settings.chapters);
+                        questions = allQCMs.filter(qcm => chapterSet.has(qcm.chapitre));
+                    } else {
+                        questions = [...allQCMs]; 
+                    }
+                    
+                    // 2. Filtrer par année ACC
+                    if (settings.accYear) {
+                        questions = questions.filter(qcm => qcm.acc_annee === settings.accYear);
+                    }
+                    
+                    // 3. Mélanger
+                    if (settings.shuffle) {
+                        for (let i = questions.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [questions[i], questions[j]] = [questions[j], questions[i]];
+                        }
+                    }
+                    
+                    // 4. Limiter le nombre
+                    questions = questions.slice(0, settings.count);
+                }
+
+                if (questions.length === 0) {
+                    App.showToast("Aucune question ne correspond à vos filtres.", "error");
+                    return;
+                }
+
+                Quiz.currentQuiz = {
+                    settings: settings,
+                    questions: questions,
+                    currentQ_idx: 0,
+                    userAnswers: [], // { qcm: qcmObject, selection: ['A', 'C'], scoreData: {...} }
+                    totalScore: 0,
+                    startTime: Date.now()
+                };
+                
+                // NOUVEAU: Initialisation de l'historique
+                Quiz.qcmHistory = [0]; 
+
+                App.navigate('quiz');
+                Renderer.renderQuizQuestion();
+                Renderer.updateQuizButtons();
+            },
+            
+            // MODIFIÉ: Logique de soumission pour gérer la modification de réponse
+            submitAnswer: () => {
+                const quiz = Quiz.currentQuiz;
+                const qcm = quiz.questions[quiz.currentQ_idx];
+                const mode = quiz.settings.mode;
+
+                // 1. Récupérer la sélection
+                const selectedOptions = [];
+                document.querySelectorAll('#qcm-options-container .qcm-item input:checked').forEach(input => {
+                    selectedOptions.push(input.value);
+                });
+                
+                // Vérification de validation (non-vide)
+                if (selectedOptions.length === 0 && mode === 'exam' && !confirm("Vous n'avez rien sélectionné. Continuer sans répondre ?")) {
+                    return;
+                }
+
+                // 2. Calculer le score
+                const scoreData = Quiz.calculateScore(qcm, selectedOptions);
+                
+                // 3. Enregistrer/Mettre à jour la réponse (on remplace toujours la réponse de l'index courant)
+                const answerRecord = {
+                    qcm: qcm,
+                    selection: selectedOptions,
+                    scoreData: scoreData
+                };
+                
+                if (quiz.userAnswers.length === quiz.currentQ_idx) {
+                    quiz.userAnswers.push(answerRecord);
+                } else {
+                    quiz.userAnswers[quiz.currentQ_idx] = answerRecord;
+                }
+
+                // La mise à jour de la progression et du score total est déplacée à `nextQuestion` ou `endQuiz`
+
+                // 4. Afficher la correction (si mode pratique)
+                if (mode === 'practice') {
+                    Renderer.renderQuizCorrection(qcm, answerRecord);
+                    document.getElementById('quiz-action-btn').textContent = "Suivant ❯";
+                    Renderer.updateQuizButtons(); // Désactiver le bouton retour
+                } else {
+                    // Mode Examen: passer directement à la question suivante
+                    Quiz.nextQuestion();
+                }
+            },
+
+            // MODIFIÉ: Logique de passage à la question suivante
+            nextQuestion: () => {
+                const quiz = Quiz.currentQuiz;
+                
+                // 1. Recalculer le score total à partir des réponses enregistrées
+                quiz.totalScore = quiz.userAnswers.reduce((sum, ans) => sum + ans.scoreData.score, 0);
+
+                if (quiz.currentQ_idx < quiz.questions.length - 1) {
+                    quiz.currentQ_idx++;
+                    
+                    // 2. Mettre à jour l'historique si on va vers une nouvelle question
+                    if (Quiz.qcmHistory[Quiz.qcmHistory.length - 1] < quiz.currentQ_idx) {
+                        Quiz.qcmHistory.push(quiz.currentQ_idx);
+                    }
+
+                    Renderer.renderQuizQuestion();
+                    Renderer.updateQuizButtons();
+                } else {
+                    Quiz.endQuiz();
+                }
+            },
+            
+            // NOUVEAU: Fonction de retour arrière
+            goBack: () => {
+                const quiz = Quiz.currentQuiz;
+                
+                if (quiz.currentQ_idx === 0 || Quiz.qcmHistory.length <= 1) {
+                    App.showToast("Vous êtes à la première question.", "info");
+                    return;
+                }
+                
+                // 1. Retirer l'index courant de l'historique (pour ne pas le re-stocker à l'étape nextQuestion)
+                Quiz.qcmHistory.pop(); 
+                
+                // 2. Récupérer l'index précédent
+                const previousIndex = Quiz.qcmHistory[Quiz.qcmHistory.length - 1];
+                
+                // 3. Mettre à jour l'index courant
+                quiz.currentQ_idx = previousIndex; 
+
+                // 4. Charger la question précédente
+                Renderer.renderQuizQuestion(); 
+                
+                // 5. Appliquer la sélection de l'utilisateur stockée 
+                const previousAnswer = quiz.userAnswers[quiz.currentQ_idx];
+                if (previousAnswer) {
+                    previousAnswer.selection.forEach(letter => {
+                        const cb = document.getElementById(`qcm-opt-${letter}`);
+                        const item = cb.parentElement;
+                        if (cb && !cb.disabled) {
+                            cb.checked = true;
+                            item.classList.add('selected');
+                        }
+                    });
+                }
+                
+                Renderer.updateQuizButtons();
+            },
+
+            handleActionClick: () => {
+                const quiz = Quiz.currentQuiz;
+                const mode = quiz.settings.mode;
+                const btn = document.getElementById('quiz-action-btn');
+
+                if (mode === 'practice' && btn.textContent === "Suivant ❯") {
+                    Quiz.nextQuestion();
+                } else {
+                    Quiz.submitAnswer();
+                }
+            },
+            
+            // MODIFIÉ: Logique de fin de quiz (avec mise à jour de la progression après boucle)
+            endQuiz: () => {
+                // Stocker les résultats de la session
+                App.lastQuizResults = Quiz.currentQuiz;	
+
+                // NOUVEAU: Mise à jour finale de la progression (erreurs et stats)
+                App.lastQuizResults.userAnswers.forEach(answer => {
+                    Progression.recordAnswer(answer.qcm, answer.scoreData, App.lastQuizResults.settings.isTargeted);
+                });
+                
+                // Sauvegarder la session
+                Progression.logSession(App.lastQuizResults);
+                
+                // Afficher les résultats
+                Renderer.renderResults(App.lastQuizResults);
+                App.navigate('results');
+                
+                // Réinitialiser le quiz
+                Quiz.currentQuiz = null;
+                Quiz.qcmHistory = []; // Nettoyage de l'historique de navigation
+            },
+
+            // --- Logique de notation officielle (INCHANGÉE) ---
+            calculateScore: (qcm, userSelection) => {
+                const correctAnswers = new Set(qcm.correct);
+                const selection = new Set(userSelection);
+                const allItems = ['A', 'B', 'C', 'D', 'E'];
+                
+                let errorCount = 0;
+                const breakdown = {
+                    correct: [], 
+                    incorrect: [], 
+                    missed: [], 
+                };
+
+                allItems.forEach(item => {
+                    if (!qcm[item]) return;	
+                    
+                    const isCorrect = correctAnswers.has(item);
+                    const isSelected = selection.has(item);
+
+                    if (isCorrect && !isSelected) {
+                        errorCount++;
+                        breakdown.missed.push(item);
+                    } else if (!isCorrect && isSelected) {
+                        errorCount++;
+                        breakdown.incorrect.push(item);
+                    } else if (isCorrect && isSelected) {
+                        breakdown.correct.push(item);
+                    }
+                });
+
+                let score;
+                if (errorCount === 0) score = 1.0;
+                else if (errorCount === 1) score = 0.5;
+                else if (errorCount === 2) score = 0.25;
+                else score = 0.0;
+                
+                return {
+                    score: score,
+                    errors: errorCount,
+                    ...breakdown
+                };
+            }
+        };
+
+        // ==========================================================
+        // === 4. MODULE PROGRESSION (Stats & Errors)
+        // ==========================================================
+        const Progression = {
+            // ... (logSession et les autres fonctions restent inchangées) ...
+            
+            logSession: (quiz) => {
+                const progress = DB.getProgress();
+                progress.totalSessions++;
+                // Le score total est maintenant calculé dans Quiz.endQuiz
+                // Il est reporté ici pour les stats globales
+                progress.totalScore += quiz.totalScore;
+                progress.totalQuestions += quiz.questions.length;
+                
+                // Stats par chapitre
+                quiz.userAnswers.forEach(answer => {
+                    const chap = answer.qcm.chapitre;
+                    if (!progress.chapterStats[chap]) {
+                        progress.chapterStats[chap] = { best: 0, last: 0, total: 0, count: 0 };
+                    }
+                    const stats = progress.chapterStats[chap];
+                    stats.last = answer.scoreData.score;
+                    stats.total += answer.scoreData.score;
+                    stats.count++;
+                    if (answer.scoreData.score > stats.best) {
+                        stats.best = answer.scoreData.score;
+                    }
+                });
+                
+                DB.saveProgress(progress);
+            },
+            
+            // Appelé après CHAQUE question (MAINTENANT DANS ENDQUIZ)
+            recordAnswer: (qcm, scoreData, isTargeted) => {
+                const progress = DB.getProgress();
+                let errorEntry = progress.errors.find(e => e.id === qcm.id);
+                
+                if (scoreData.score < 1.0) {
+                    // --- C'EST UNE ERREUR ---
+                    if (errorEntry) {
+                        errorEntry.count++;
+                        errorEntry.lastSeen = new Date().toISOString();
+                        if (isTargeted) {
+                            errorEntry.consecutiveSuccess = 0; // Reset en cas d'échec
+                        }
+                    } else {
+                        progress.errors.push({
+                            id: qcm.id,
+                            qText: qcm.question.substring(0, 100) + '...',
+                            chap: qcm.chapitre,
+                            count: 1,
+                            lastSeen: new Date().toISOString(),
+                            consecutiveSuccess: 0
+                        });
+                    }
+                } else {
+                    // --- C'EST UN SUCCÈS ---
+                    if (isTargeted && errorEntry) {
+                        errorEntry.consecutiveSuccess = (errorEntry.consecutiveSuccess || 0) + 1;
+                        if (errorEntry.consecutiveSuccess >= 2) {
+                            // Réussie 2x d'affilée : on la retire !
+                            progress.errors = progress.errors.filter(e => e.id !== qcm.id);
+                        }
+                    }
+                }
+                DB.saveProgress(progress);
+            },
+            
+            getErrors: (filters) => {
+                let errors = DB.getProgress().errors;
+                
+                // 1. Filtre Chapitre
+                if (filters.chapter) {
+                    errors = errors.filter(e => e.chap === filters.chapter);
+                }
+                
+                // 2. Filtre Texte
+                if (filters.text) {
+                    const search = filters.text.toLowerCase();
+                    errors = errors.filter(e => 
+                        e.qText.toLowerCase().includes(search) || 
+                        e.chap.toLowerCase().includes(search)
+                    );
+                }
+                
+                // 3. Tri
+                switch (filters.sort) {
+                    case 'recent':
+                        errors.sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen));
+                        break;
+                    case 'alpha':
+                        errors.sort((a, b) => a.chap.localeCompare(b.chap) || b.count - a.count);
+                        break;
+                    case 'frequency':
+                    default:
+                        errors.sort((a, b) => b.count - a.count || new Date(b.lastSeen) - new Date(a.lastSeen));
+                        break;
+                }
+                return errors;
+            },
+            
+            getTargetedQuestions: (settings) => {
+                const filters = {
+                    chapter: settings.chapter,
+                    text: '',
+                    sort: 'frequency' // Toujours freq + récente
+                };
+                const sortedErrors = Progression.getErrors(filters);
+                const qcmBank = DB.getBank();
+                
+                return sortedErrors
+                    .slice(0, settings.limit) // Limiter
+                    .map(error => qcmBank.find(qcm => qcm.id === error.id)) // Récupérer QCM complet
+                    .filter(Boolean); // Filtrer QCM supprimés de la banque
+            },
+            
+            deleteError: (qcmId) => {
+                const progress = DB.getProgress();
+                progress.errors = progress.errors.filter(e => e.id !== qcmId);
+                DB.saveProgress(progress);
+                Renderer.renderErrorsView();
+            },
+            
+            deleteAllErrors: () => {
+                const progress = DB.getProgress();
+                progress.errors = [];
+                DB.saveProgress(progress);
+                Renderer.renderAll();
+            }
+        };
+
+        // ==========================================================
+        // === 5. MODULE RENDERER (DOM Updates)
+        // ==========================================================
+        const Renderer = {
+            // --- Rendu global ---
+            renderAll: () => {
+                Renderer.renderHomeView();
+                Renderer.renderErrorsView();
+                Renderer.renderBankView();
+                Renderer.renderSettingsView();
+                DB.updateStorageGauge();
+            },
+            
+            // --- Rendu Vues individuelles (INCHANGÉES) ---
+            renderHomeView: () => {
+                const bank = DB.getBank();
+                const progress = DB.getProgress();
+                const chapters = [...new Set(bank.map(q => q.chapitre))].sort();
+                const accYears = [...new Set(bank.map(q => q.acc_annee).filter(Boolean))].sort((a, b) => b - a);
+                
+                // Stats
+                document.getElementById('stat-total-qcm').textContent = bank.length;
+                document.getElementById('stat-total-sessions').textContent = progress.totalSessions;
+                document.getElementById('stat-total-errors').textContent = progress.errors.length;
+                const globalAvg = (progress.totalQuestions > 0) ? (progress.totalScore / progress.totalQuestions) * 100 : 0;
+                document.getElementById('stat-global-avg').textContent = (globalAvg > 0) ? `${globalAvg.toFixed(1)}%` : "N/A";
+                
+                // Liste Chapitres (Quiz Normal)
+                const chapterList = document.getElementById('quiz-chapters-list');
+                chapterList.innerHTML = chapters.map(chap => `
+                    <label class="checkbox-item" for="chap-${chap}">
+                        <input type="checkbox" id="chap-${chap}" value="${chap}" class="quiz-chapter-cb">
+                        ${chap}
+                    </label>
+                `).join('');
+                
+                // Filtre Année ACC
+                const accSelect = document.getElementById('quiz-acc-year');
+                accSelect.innerHTML = '<option value="">Toutes</option>' + accYears.map(year => 
+                    `<option value="${year}">${year}</option>`
+                ).join('');
+                
+                // Liste Chapitres (Entraînement Ciblé)
+                const targetedChapSelect = document.getElementById('targeted-chapters');
+                const chaptersWithErrors = [...new Set(progress.errors.map(e => e.chap))].sort();
+                targetedChapSelect.innerHTML = '<option value="">Tous les chapitres</option>' + chaptersWithErrors.map(chap =>
+                    `<option value="${chap}">${chap}</option>`
+                ).join('');
+            },
+            
+            renderErrorsView: () => {
+                const filters = {
+                    chapter: document.getElementById('error-filter-chapter').value,
+                    text: document.getElementById('error-filter-text').value,
+                    sort: document.getElementById('error-sort').value
+                };
+                const errors = Progression.getErrors(filters);
+                
+                // Filtre chapitre
+                const progress = DB.getProgress();
+                const chaptersWithErrors = [...new Set(progress.errors.map(e => e.chap))].sort();
+                const chapterSelect = document.getElementById('error-filter-chapter');
+                const currentVal = chapterSelect.value;
+                chapterSelect.innerHTML = '<option value="">Tous les chapitres</option>' + chaptersWithErrors.map(chap =>
+                    `<option value="${chap}" ${chap === currentVal ? 'selected' : ''}>${chap}</option>`
+                ).join('');
+                
+                // Tableau des erreurs
+                const tableBody = document.getElementById('errors-table-body');
+                if (errors.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem;">Aucune erreur trouvée. Bravo !</td></tr>';
+                    return;
+                }
+                
+                // === DEBUT CORRECTION v1.4 (Retrait des 'onclick') ===
+                tableBody.innerHTML = errors.map(e => `
+                    <tr>
+                        <td><span class="error-question-text">${e.qText}</span></td>
+                        <td>${e.chap}</td>
+                        <td style="text-align: center;">${e.count}</td>
+                        <td>${new Date(e.lastSeen).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-review-error" data-qcm-id="${e.id}">Revoir</button>
+                            <button class="btn-icon btn-icon-danger btn-delete-error" data-qcm-id="${e.id}" title="Supprimer l'erreur">🗑️</button>
+                        </td>
+                    </tr>
+                `).join('');
+                // === FIN CORRECTION v1.4 ===
+            },
+            
+            renderBankView: () => {
+                const history = DB.getImportHistory();
+                const tableBody = document.getElementById('import-history-body');
+                
+                if (history.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem;">Aucun import dans l\'historique.</td></tr>';
+                    return;
+                }
+                
+                // === DEBUT CORRECTION v1.4 (Retrait des 'onclick') ===
+                tableBody.innerHTML = history.map(h => `
+                    <tr>
+                        <td>${new Date(h.date).toLocaleString()}</td>
+                        <td>${h.file}</td>
+                        <td>${h.mode === 'add' ? 'Ajout' : 'Remplacement'}</td>
+                        <td style="text-align: center;">${h.count}</td>
+                        <td>
+                            <button class="btn btn-danger btn-undo-import" data-import-id="${h.id}">Annuler</button>
+                        </td>
+                    </tr>
+                `).join('');
+                // === FIN CORRECTION v1.4 ===
+            },
+            
+            renderSettingsView: () => {
+                // La jauge est mise à jour par renderAll -> DB.updateStorageGauge()
+            },
+
+            // NOUVEAU: Mettre à jour l'état des boutons Retour
+            updateQuizButtons: () => {
+                const quiz = Quiz.currentQuiz;
+                const backBtn = document.getElementById('quiz-back-btn');
+                const actionBtn = document.getElementById('quiz-action-btn');
+                
+                const isCorrected = document.getElementById('qcm-correction-container').style.display !== 'none';
+                
+                // Le bouton retour est affiché si on n'est pas à la première question
+                if (quiz.currentQ_idx > 0) {
+                    backBtn.style.display = 'inline-block';
+                    // Le bouton retour est désactivé si la correction est affichée en mode Pratique
+                    backBtn.disabled = (quiz.settings.mode === 'practice' && isCorrected);
+                } else {
+                    backBtn.style.display = 'none';
+                }
+                
+                // Le bouton d'action est désactivé seulement si la correction est affichée en mode Examen (non applicable)
+                // ou si on attend le "Suivant" en mode Pratique
+                if (quiz.settings.mode === 'practice' && isCorrected) {
+                    actionBtn.disabled = false; // "Suivant" est toujours actif
+                } else {
+                    actionBtn.disabled = false; // "Valider" est actif
+                }
+                
+                document.getElementById('quiz-score-current').textContent = `Score: ${quiz.totalScore.toFixed(2)} / ${quiz.userAnswers.length.toFixed(2)}`;
+            },
+
+            // --- Rendu Quiz ---
+            // MODIFIÉ: Pour ne plus se baser sur qNum-1.00 pour le score (maintenant userAnswers.length)
+            renderQuizQuestion: () => {
+                const quiz = Quiz.currentQuiz;
+                const qcm = quiz.questions[quiz.currentQ_idx];
+                const qNum = quiz.currentQ_idx + 1;
+                const qTotal = quiz.questions.length;
+                
+                // Status Bar
+                document.getElementById('quiz-title').textContent = quiz.settings.isTargeted ? "🧠 Entraînement Ciblé" : "🎓 Quiz";
+                document.getElementById('quiz-progress-text').textContent = `${qNum} / ${qTotal}`;
+                document.getElementById('quiz-progress-bar').style.width = `${(qNum / qTotal) * 100}%`;
+                // Utiliser la taille de userAnswers pour le total de points essayés
+                document.getElementById('quiz-score-current').textContent = `Score: ${quiz.totalScore.toFixed(2)} / ${quiz.userAnswers.length.toFixed(2)}`;
+
+                // Question
+                document.getElementById('qcm-question-text').textContent = qcm.question;
+                document.getElementById('qcm-question-chapter').textContent = qcm.chapitre;
+                const accEl = document.getElementById('qcm-question-acc');
+                if (qcm.acc_annee) {
+                    accEl.textContent = `ACC • ${qcm.acc_annee}`;
+                    accEl.style.display = 'inline-block';
+                } else {
+                    accEl.style.display = 'none';
+                }
+
+                // Options
+                const optionsContainer = document.getElementById('qcm-options-container');
+                optionsContainer.innerHTML = ['A', 'B', 'C', 'D', 'E'].map(letter => {
+                    if (!qcm[letter]) return ''; // Ne pas afficher les options vides
+                    return `
+                        <label class="qcm-item" for="qcm-opt-${letter}" data-letter="${letter}">
+                            <input type="checkbox" id="qcm-opt-${letter}" value="${letter}">
+                            <span class="qcm-item-letter">${letter}.</span>
+                            <span class="qcm-item-text">${qcm[letter]}</span>
+                        </label>
+                    `;
+                }).join('');
+                
+                // Attacher les listeners pour la sélection visuelle (Correction v1.3)
+                optionsContainer.querySelectorAll('.qcm-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        const cb = item.querySelector('input[type="checkbox"]');
+                        if (cb.disabled) {
+                            return; // Ne rien faire si la question est corrigée/désactivée
+                        }
+                        
+                        if (e.target.type === 'checkbox') {
+                            // Clic direct sur la checkbox
+                            item.classList.toggle('selected', cb.checked);	
+                        } else {
+                            // Clic sur le label (texte, padding, etc.)
+                            e.preventDefault();	
+                            cb.checked = !cb.checked;
+                            item.classList.toggle('selected', cb.checked);
+                        }
+                    });
+                });
+
+                // Reset Correction & Bouton
+                document.getElementById('qcm-correction-container').style.display = 'none';
+                document.getElementById('qcm-explanations-items').innerHTML = '';
+                document.getElementById('qcm-explanation-general').style.display = 'none';
+                document.getElementById('quiz-action-btn').textContent = "Valider";
+                document.getElementById('quiz-action-btn').disabled = false;
+                
+                Renderer.updateQuizButtons();
+            },
+            
+            // --- Rendu Correction (Mode Pratique) ---
+            renderQuizCorrection: (qcm, answerRecord) => {
+                const { score, correct, incorrect, missed } = answerRecord.scoreData;
+                
+                // Feedback (note)
+                const feedbackEl = document.getElementById('quiz-result-feedback');
+                feedbackEl.textContent = `Note: ${score.toFixed(2)} / 1.00`;
+                if (score === 1) feedbackEl.style.color = 'var(--green)';
+                else if (score > 0) feedbackEl.style.color = 'var(--orange)';
+                else feedbackEl.style.color = 'var(--red)';
+
+                // Désactiver les checkboxes
+                document.querySelectorAll('#qcm-options-container .qcm-item').forEach(item => {
+                    item.querySelector('input').disabled = true;
+                    item.classList.add('disabled');
+                    item.classList.remove('selected'); // Enlève le bleu
+                    
+                    const letter = item.dataset.letter;
+                    let icon = '';
+                    
+                    if (correct.includes(letter)) {
+                        item.classList.add('correct');
+                        icon = '✅';
+                    } else if (incorrect.includes(letter)) {
+                        item.classList.add('incorrect');
+                        icon = '❌';
+                    } else if (missed.includes(letter)) {
+                        item.classList.add('missed');
+                        icon = '⚠️'; // Oubli
+                    }
+                    
+                    if (icon) {
+                        item.innerHTML += `<span class="correction-icon">${icon}</span>`;
+                    }
+                });
+                
+                // Explications
+                const itemsExplanationsEl = document.getElementById('qcm-explanations-items');
+                itemsExplanationsEl.innerHTML = '';
+                let hasItemExplanations = false;
+                
+                ['A', 'B', 'C', 'D', 'E'].forEach(letter => {
+                    const expKey = `exp_${letter}`;
+                    if (qcm[expKey]) {
+                        hasItemExplanations = true;
+                        const isCorrect = qcm.correct.includes(letter);
+                        let statusClass = '';
+                        if (correct.includes(letter)) statusClass = 'correct';
+                        else if (incorrect.includes(letter)) statusClass = 'incorrect';
+                        else if (missed.includes(letter)) statusClass = 'missed';
+                        else if (!isCorrect) statusClass = 'incorrect'; // Cas "non cochée et fausse"
+                        else statusClass = 'correct'; // Cas "cochée et juste" (redondant)
+
+                        itemsExplanationsEl.innerHTML += `
+                            <div class="explanation-item ${statusClass}">
+                                <strong>${letter}:</strong> ${qcm[expKey]}
+                            </div>
+                        `;
+                    }
+                });
+
+                // Explication générale
+                const generalExpEl = document.getElementById('qcm-explanation-general');
+                if (qcm.explication) {
+                    generalExpEl.innerHTML = `<strong>Explication générale:</strong> ${qcm.explication}`;
+                    generalExpEl.style.display = 'block';
+                } else {
+                    generalExpEl.style.display = 'none';
+                }
+
+                // Afficher le conteneur
+                document.getElementById('qcm-correction-container').style.display = 'block';
+            },
+            
+            // --- Rendu Résultats Finaux (INCHANGÉ) ---
+            renderResults: (quiz) => {
+                const { questions, userAnswers, totalScore } = quiz;
+                const totalQ = questions.length;
+                const percent = (totalScore / totalQ) * 100;
+                const correctCount = userAnswers.filter(a => a.scoreData.score === 1.0).length;
+                
+                // Résumé
+                document.getElementById('results-score').textContent = `${percent.toFixed(1)}%`;
+                document.getElementById('results-score').style.color = 
+                    percent === 100 ? 'var(--green)' : 
+                    percent >= 50 ? 'var(--primary-hover)' : 'var(--orange)';
+                
+                document.getElementById('results-score-details').textContent = 
+                    `(${totalScore.toFixed(2)} / ${totalQ.toFixed(2)}) - ${correctCount} / ${totalQ} bonnes réponses`;
+
+                // Détail
+                const detailsContainer = document.getElementById('results-details-container');
+                detailsContainer.innerHTML = ''; // Clear
+                
+                userAnswers.forEach((answer, index) => {
+                    const qcm = answer.qcm;
+                    const { score, correct, incorrect, missed } = answer.scoreData;
+                    const selection = new Set(answer.selection);
+                    
+                    let qcmHtml = `<div class="card">`;
+                    qcmHtml += `<div class="qcm-question-header">
+                                    <h3 class="qcm-question-title">${index + 1}. ${qcm.question}</h3>
+                                    <div>
+                                        <span style="color: ${score === 1 ? 'var(--green)' : (score > 0 ? 'var(--orange)' : 'var(--red)')}; font-weight: 700; margin-right: 1rem;">
+                                            Note: ${score.toFixed(2)}
+                                        </span>
+                                        ${qcm.acc_annee ? `<span class="capsule">ACC • ${qcm.acc_annee}</span>` : ''}
+                                    </div>
+                                </div>
+                                <div style="color: var(--text-muted); margin-bottom: 1rem;">${qcm.chapitre}</div>`;
+                    
+                    // Options
+                    qcmHtml += ['A', 'B', 'C', 'D', 'E'].map(letter => {
+                        if (!qcm[letter]) return '';
+                        
+                        let itemClass = 'qcm-item disabled';
+                        let icon = '';
+                        
+                        if (correct.includes(letter)) { itemClass += ' correct'; icon = '✅'; }
+                        else if (incorrect.includes(letter)) { itemClass += ' incorrect'; icon = '❌'; }
+                        else if (missed.includes(letter)) { itemClass += ' missed'; icon = '⚠️'; }
+                        else if (selection.has(letter)) { itemClass += ' incorrect'; icon = '❌'; } 
+                        
+                        return `
+                            <div class="${itemClass}">
+                                <span class="qcm-item-letter">${letter}.</span>
+                                <span class="qcm-item-text">${qcm[letter]}</span>
+                                ${icon ? `<span class="correction-icon">${icon}</span>` : ''}
+                            </div>`;
+                    }).join('');
+                    
+                    // Explications
+                    let expHtml = '';
+                    ['A', 'B', 'C', 'D', 'E'].forEach(letter => {
+                        const expKey = `exp_${letter}`;
+                        if (qcm[expKey]) {
+                            const isCorrect = qcm.correct.includes(letter);
+                            expHtml += `<div class="explanation-item ${isCorrect ? 'correct' : 'incorrect'}">
+                                                <strong>${letter}:</strong> ${qcm[expKey]}
+                                            </div>`;
+                        }
+                    });
+                    if (qcm.explication) {
+                        expHtml = `<div class="explanation-item" style="border-left-color: var(--border-color); margin-top: 1rem;">
+                                        <strong>Général:</strong> ${qcm.explication}
+                                        </div>` + expHtml;
+                    }
+                    if (expHtml) {
+                        qcmHtml += `<div class="explanation" style="margin-top: 1rem;">${expHtml}</div>`;
+                    }
+                    
+                    qcmHtml += `</div>`; // Fin .card
+                    detailsContainer.innerHTML += qcmHtml;
+                });
+            },
+            
+            // --- Rendu Export (HTML Imprimable) (INCHANGÉ) ---
+            renderPrintableResults: (quiz) => {
+                if (!quiz) return '';
+                
+                const { questions, userAnswers, totalScore } = quiz;
+                const totalQ = questions.length;
+                const percent = (totalScore / totalQ) * 100;
+                const correctCount = userAnswers.filter(a => a.scoreData.score === 1.0).length;
+
+                let html = `
+                    <style>
+                        body { font-family: Arial, sans-serif; line-height: 1.4; color: #333; }
+                        @media print {
+                            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                            .no-print { display: none; }
+                        }
+                        h1 { text-align: center; color: #005a9e; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+                        .summary { background-color: #f4f4f4; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+                        .summary-score { font-size: 3rem; font-weight: 700; color: #005a9e; }
+                        .qcm-card { border: 1px solid #ccc; border-radius: 8px; padding: 15px; margin-bottom: 15px; page-break-inside: avoid; }
+                        .qcm-header { display: flex; justify-content: space-between; align-items: flex-start; }
+                        .qcm-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 5px; max-width: 80%; }
+                        .qcm-note { font-weight: 700; }
+                        .qcm-chap { color: #666; font-style: italic; margin-bottom: 10px; }
+                        .qcm-item { padding: 8px; margin-bottom: 5px; border-radius: 4px; border: 1px solid #ddd; }
+                        .correct { border-color: #4caf50; background-color: #e8f5e9; }
+                        .incorrect { border-color: #f44336; background-color: #ffebee; }
+                        .missed { border-color: #ff9800; background-color: #fff3e0; }
+                        .explanation { background-color: #f9f9f9; border: 1px dashed #ccc; padding: 10px; margin-top: 10px; font-size: 0.9rem; }
+                        .exp-item { padding-left: 10px; margin-top: 5px; }
+                        .exp-item.correct { border-left: 3px solid #4caf50; }
+                        .exp-item.incorrect { border-left: 3px solid #f44336; }
+                    </style>
+                    <h1>Résultats du Quiz</h1>
+                    <div class="summary">
+                        <div class="summary-score">${percent.toFixed(1)}%</div>
+                        <div>(${totalScore.toFixed(2)} / ${totalQ.toFixed(2)}) - ${correctCount} / ${totalQ} bonnes réponses</div>
+                    </div>
+                `;
+
+                userAnswers.forEach((answer, index) => {
+                    const qcm = answer.qcm;
+                    const { score, correct, incorrect, missed } = answer.scoreData;
+                    
+                    let scoreColor = score === 1 ? '#4caf50' : (score > 0 ? '#ff9800' : '#f44336');
+                    
+                    html += `<div class="qcm-card">
+                                <div class="qcm-header">
+                                    <span class="qcm-title">${index + 1}. ${qcm.question}</span>
+                                    <span class="qcm-note" style="color: ${scoreColor};">Note: ${score.toFixed(2)}</span>
+                                </div>
+                                <div class="qcm-chap">${qcm.chapitre} ${qcm.acc_annee ? `(ACC ${qcm.acc_annee})` : ''}</div>`;
+                    
+                    html += ['A', 'B', 'C', 'D', 'E'].map(letter => {
+                        if (!qcm[letter]) return '';
+                        let itemClass = 'qcm-item';
+                        let icon = '';
+                        if (correct.includes(letter)) { itemClass += ' correct'; icon = '✅'; }
+                        else if (incorrect.includes(letter)) { itemClass += ' incorrect'; icon = '❌'; }
+                        else if (missed.includes(letter)) { itemClass += ' missed'; icon = '⚠️'; }
+                        else if (answer.selection.includes(letter)) { itemClass += ' incorrect'; icon = '❌'; } 
+                        return `<div class="${itemClass}"><strong>${letter}.</strong> ${qcm[letter]} ${icon}</div>`;
+                    }).join('');
+
+                    // Explications
+                    let expHtml = '';
+                    ['A', 'B', 'C', 'D', 'E'].forEach(letter => {
+                        const expKey = `exp_${letter}`;
+                        if (qcm[expKey]) {
+                            const isCorrect = qcm.correct.includes(letter);
+                            expHtml += `<div class="exp-item ${isCorrect ? 'correct' : 'incorrect'}"><strong>${letter}:</strong> ${qcm[expKey]}</div>`;
+                        }
+                    });
+                    if (qcm.explication) {
+                        expHtml = `<div class="exp-item" style="border-left: 3px solid #ccc; margin-top: 10px;"><strong>Général:</strong> ${qcm.explication}</div>` + expHtml;
+                    }
+                    if (expHtml) {
+                        html += `<div class="explanation">${expHtml}</div>`;
+                    }
+
+                    html += `</div>`;
+                });
+                
+                return html;
+            }
+        };
+
+        // ==========================================================
+        // === 6. MODULE APP (Controller & Event Listeners)
+        // ==========================================================
+        const App = {
+            currentView: 'home',
+            lastQuizResults: null, 
+            
+            init: () => {
+                // Rendu initial
+                App.navigate('home');
+                Renderer.renderAll();
+                
+                // --- Event Listeners ---
+                // Navigation
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();	
+                        App.navigate(btn.dataset.view);
+                    });
+                });
+                
+                // --- Accueil (Quiz Setup) ---
+                document.getElementById('btn-start-quiz').addEventListener('click', App.startQuiz);
+                document.getElementById('btn-start-targeted-quiz').addEventListener('click', App.startTargetedQuiz);
+                document.getElementById('chapter-search').addEventListener('input', App.filterChapterList);
+                document.getElementById('btn-select-all-chapters').addEventListener('click', ()=> App.toggleAllChapters(true));
+                document.getElementById('btn-select-none-chapters').addEventListener('click',()=> App.toggleAllChapters(false));
+                
+                // --- Quiz ---
+                document.getElementById('quiz-action-btn').addEventListener('click', Quiz.handleActionClick);
+                // NOUVEAU: Écouteur pour le bouton de retour
+                document.getElementById('quiz-back-btn').addEventListener('click', Quiz.goBack); 
+                document.addEventListener('keydown', App.handleKeyboardNav);
+                
+                // --- Résultats ---
+                document.getElementById('btn-back-to-home').addEventListener('click', () => App.navigate('home'));
+                document.getElementById('btn-print-results').addEventListener('click', App.printResults);
+                // Listener pour l'export d'erreurs
+                document.getElementById('btn-export-session-errors').addEventListener('click', App.exportSessionErrors);
+                
+                // --- Erreurs ---
+                document.getElementById('error-filter-chapter').addEventListener('change', Renderer.renderErrorsView);
+                document.getElementById('error-filter-text').addEventListener('input', Renderer.renderErrorsView);
+                document.getElementById('error-sort').addEventListener('change', Renderer.renderErrorsView);
+                
+                // --- Banque ---
+                document.getElementById('btn-import-csv').addEventListener('click', App.handleCsvImport);
+                document.getElementById('btn-export-bank').addEventListener('click', App.exportBank);
+                document.getElementById('btn-import-bank').addEventListener('click', App.importBank);
+                
+                // --- Paramètres ---
+                document.getElementById('btn-export-progress').addEventListener('click', App.exportProgress);
+                document.getElementById('btn-import-progress').addEventListener('click', App.importProgress);
+                document.getElementById('btn-delete-all-errors').addEventListener('click', App.requestDeleteAllErrors);
+                document.getElementById('btn-delete-all-bank').addEventListener('click', App.requestDeleteAllBank);
+                document.getElementById('btn-delete-all-data').addEventListener('click', App.requestDeleteAllData);
+
+                // === Délégation d'événements ===
+                // Listener pour le tableau des Erreurs
+                document.getElementById('errors-table-body').addEventListener('click', (e) => {
+                    const target = e.target.closest('button'); 
+                    if (!target) return;
+
+                    if (target.classList.contains('btn-review-error')) {
+                        App.reviewError(target.dataset.qcmId);
+                    }
+                    if (target.classList.contains('btn-delete-error')) {
+                        App.deleteError(target.dataset.qcmId);
+                    }
+                });
+
+                // Listener pour l'historique de la Banque
+                document.getElementById('import-history-body').addEventListener('click', (e) => {
+                    const target = e.target.closest('button');
+                    if (!target) return;
+
+                    if (target.classList.contains('btn-undo-import')) {
+                        App.requestUndoImport(target.dataset.importId);
+                    }
+                });
+                
+            },
+            
+            navigate: (viewId) => {
+                App.currentView = viewId;
+                document.querySelectorAll('.view').forEach(view => {
+                    view.classList.toggle('active', view.id === `view-${viewId}`);
+                });
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.view === viewId);
+                });
+                
+                // Rafraîchir les vues qui en ont besoin
+                if (viewId === 'home') Renderer.renderHomeView();
+                if (viewId === 'errors') Renderer.renderErrorsView();
+                if (viewId === 'bank') Renderer.renderBankView();
+                if (viewId === 'settings') DB.updateStorageGauge();
+            },
+            
+            showToast: (message, type = "info", hasUndo = false, undoId = null) => {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                
+                if (hasUndo) {
+                    toast.classList.add('undo');
+                    toast.innerHTML = `
+                        <span>${message}</span>
+                        <button class="toast-undo-btn" data-undo-id="${undoId}">Annuler</button>
+                    `;
+                    toast.querySelector('.toast-undo-btn').onclick = (e) => {
+                        Importer.undoImport(e.target.dataset.undoId);
+                        toast.remove();
+                    };
+                    // Ne pas auto-supprimer le toast undo
+                    setTimeout(() => {
+                        if (toast.parentElement) {
+                            toast.querySelector('.toast-undo-btn').disabled = true;
+                            toast.querySelector('.toast-undo-btn').textContent = "Expiré";
+                            DB.clearUndoState(); // Vider le cache undo
+                        }
+                    }, 30000); // 30s pour annuler
+                    
+                } else {
+                    toast.textContent = message;
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 4000);
+                }
+
+                container.appendChild(toast);
+                // Gérer la suppression du DOM après l'animation fadeOut
+                toast.addEventListener('animationend', (e) => {
+                    if (e.animationName === 'fadeOut') {
+                        toast.remove();
+                    }
+                });
+            },
+            
+            // --- Logique d'actions (INCHANGÉE) ---
+            
+            filterChapterList: (e) => {
+                const search = e.target.value.toLowerCase();
+                document.querySelectorAll('#quiz-chapters-list .checkbox-item').forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    item.style.display = text.includes(search) ? 'block' : 'none';
+                });
+            },
+            
+            toggleAllChapters: (select) => {
+                document.querySelectorAll('#quiz-chapters-list .quiz-chapter-cb').forEach(cb => {
+                    // Respecte le filtre visuel
+                    if (cb.parentElement.style.display !== 'none') {
+                        cb.checked = select;
+                    }
+                });
+            },
+            
+            startQuiz: () => {
+                const selectedChapters = [];
+                document.querySelectorAll('.quiz-chapter-cb:checked').forEach(cb => {
+                    selectedChapters.push(cb.value);
+                });
+                
+                const settings = {
+                    isTargeted: false,
+                    chapters: selectedChapters,
+                    accYear: document.getElementById('quiz-acc-year').value,
+                    count: parseInt(document.getElementById('quiz-question-count').value, 10) || 1,
+                    mode: document.getElementById('quiz-mode').value,
+                    shuffle: document.getElementById('quiz-shuffle').checked
+                };
+                Quiz.start(settings);
+            },
+            
+            startTargetedQuiz: () => {
+                const settings = {
+                    isTargeted: true,
+                    chapters: [document.getElementById('targeted-chapters').value], // Sélecteur simple
+                    accYear: '',
+                    count: parseInt(document.getElementById('targeted-question-count').value, 10) || 1,
+                    mode: 'practice', // Toujours en mode pratique
+                    shuffle: true // Toujours mélangé (par le tri freq/date)
+                };
+                Quiz.start(settings);
+            },
+            
+            // MODIFIÉ: Ajout de la navigation clavier 'Backspace' ou 'Delete' pour le retour.
+            handleKeyboardNav: (e) => {
+                if (App.currentView !== 'quiz' || Quiz.currentQuiz === null) return;
+                
+                const btn = document.getElementById('quiz-action-btn');
+                if (btn.disabled) return;
+
+                const key = e.key;
+                if (key >= '1' && key <= '5') {
+                    const letter = ['A', 'B', 'C', 'D', 'E'][parseInt(key) - 1];
+                    const cb = document.getElementById(`qcm-opt-${letter}`);
+                    if (cb && !cb.disabled) {
+                        cb.click(); 
+                        e.preventDefault();
+                    }
+                } else if (key === 'Enter') {
+                    btn.click();
+                    e.preventDefault();
+                } else if (key === 'Backspace' || key === 'Delete') { // NOUVEAU: Touche pour le retour
+                    const backBtn = document.getElementById('quiz-back-btn');
+                    if (backBtn.style.display !== 'none' && !backBtn.disabled) {
+                        backBtn.click();
+                        e.preventDefault();
+                    }
+                }
+            },
+            
+            reviewError: (qcmId) => {
+                const qcm = DB.getBank().find(q => q.id === qcmId);
+                if (!qcm) {
+                    App.showToast("Question non trouvée, elle a peut-être été supprimée.", "error");
+                    Progression.deleteError(qcmId); // Nettoyage
+                    return;
+                }
+                
+                // Lancer un quiz spécial "Revue" avec 1 seule question
+                const settings = {
+                    isTargeted: true, // Pour activer le tracking de succès
+                    questions: [qcm], // Fournir la question directement
+                    count: 1,
+                    mode: 'practice',
+                    shuffle: false
+                };
+                // Bypasser la logique de filtrage de Quiz.start
+                Quiz.currentQuiz = {
+                    settings: settings,
+                    questions: [qcm],
+                    currentQ_idx: 0,
+                    userAnswers: [],
+                    totalScore: 0,
+                    startTime: Date.now()
+                };
+                Quiz.qcmHistory = [0]; // Initialiser l'historique
+                App.navigate('quiz');
+                Renderer.renderQuizQuestion();
+            },
+            
+            deleteError: (qcmId) => {
+                if (confirm("Voulez-vous vraiment supprimer cette erreur de votre liste ?")) {
+                    Progression.deleteError(qcmId);
+                    App.showToast("Erreur supprimée.", "success");
+                }
+            },
+            
+            requestUndoImport: (importId) => {
+                if (confirm("Annuler cet import ? Cela retirera les QCM ajoutés (ou restaurera la banque si 'Remplacer').")) {
+                    Importer.undoImport(importId);
+                }
+            },
+
+            requestDeleteAllErrors: () => {
+                if (confirm("Voulez-vous vraiment supprimer TOUTES vos erreurs enregistrées ?")) {
+                    Progression.deleteAllErrors();
+                    App.showToast("Toutes les erreurs ont été supprimées.", "success");
+                }
+            },
+            
+            requestDeleteAllBank: () => {
+                if (confirm("Voulez-vous vraiment supprimer TOUTE la banque de QCM ? (La progression sera conservée).")) {
+                    DB.clearBank();
+                    DB.clearImportHistory();
+                    Renderer.renderAll();
+                    App.showToast("Banque de QCM supprimée.", "success");
+                }
+            },
+            
+            requestDeleteAllData: () => {
+                const code = "EFFACER";
+                const check = prompt(`ACTION IRRÉVERSIBLE.\nCeci supprimera la banque, la progression, et toutes les données.\n\nPour confirmer, tapez "${code}"`);
+                if (check === code) {
+                    const check2 = prompt(`Double confirmation. Êtes-vous ABSOLUMENT certain ? Tapez à nouveau "${code}".`);
+                    if (check2 === code) {
+                        DB.clearAll();
+                        Renderer.renderAll();
+                        App.showToast("Toutes les données ont été effacées.", "success");
+                    }
+                }
+            },
+            
+            // --- Import/Export Fichiers (INCHANGÉ) ---
+            _fileReader: (file, type = 'text') => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.onerror = (e) => reject(e);
+                    if (type === 'text') reader.readAsText(file);
+                    else reader.readAsDataURL(file); // Non utilisé ici
+                });
+            },
+            
+            handleCsvImport: async () => {
+                const fileInput = document.getElementById('import-csv-file');
+                if (fileInput.files.length === 0) {
+                    App.showToast("Veuillez sélectionner un fichier CSV.", "error");
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                const mode = document.getElementById('import-mode').value;
+                
+                try {
+                    const csvText = await App._fileReader(file);
+                    const qcmArray = Importer.parseCSV(csvText);
+                    Importer.processImport(qcmArray, mode, file.name);
+                } catch (e) {
+                    console.error(e);
+                    App.showToast(`Erreur d'import: ${e.message}`, "error");
+                }
+                fileInput.value = ''; // Reset input
+            },
+            
+            _downloadJSON: (data, filename) => {
+                const jsonStr = JSON.stringify(data, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' }); // Précision UTF-8
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            },
+            
+            exportBank: () => {
+                const bank = DB.getBank();
+                if (bank.length === 0) {
+                    App.showToast("La banque est vide.", "error");
+                    return;
+                }
+                App._downloadJSON(bank, 'qcm_pass_banque_export.json');
+            },
+            
+            importBank: async () => {
+                const fileInput = document.getElementById('import-bank-file');
+                if (fileInput.files.length === 0) return;
+                
+                if (!confirm("Importer cette banque ? L'intégralité de la banque actuelle sera ECRASÉE.")) {
+                    fileInput.value = '';
+                    return;
+                }
+                
+                try {
+                    const jsonText = await App._fileReader(fileInput.files[0]);
+                    const bankData = JSON.parse(jsonText);
+                    if (!Array.isArray(bankData)) throw new Error("Format JSON invalide.");
+                    
+                    DB.saveBank(bankData);
+                    DB.clearImportHistory(); // L'historique n'est plus pertinent
+                    Renderer.renderAll();
+                    App.showToast("Banque restaurée avec succès.", "success");
+                } catch (e) {
+                    App.showToast(`Erreur d'import: ${e.message}`, "error");
+                }
+                fileInput.value = '';
+            },
+            
+            exportProgress: () => {
+                const progress = DB.getProgress();
+                App._downloadJSON(progress, 'qcm_pass_progression_export.json');
+            },
+            
+            importProgress: async () => {
+                const fileInput = document.getElementById('import-progress-file');
+                if (fileInput.files.length === 0) return;
+                
+                if (!confirm("Importer cette progression ? Votre progression actuelle sera ECRASÉE.")) {
+                    fileInput.value = '';
+                    return;
+                }
+                
+                try {
+                    const jsonText = await App._fileReader(fileInput.files[0]);
+                    const progressData = JSON.parse(jsonText);
+                    if (!progressData.schemaVersion) throw new Error("Format JSON invalide.");
+                    
+                    DB.saveProgress(progressData);
+                    Renderer.renderAll();
+                    App.showToast("Progression restaurée avec succès.", "success");
+                } catch (e) {
+                    App.showToast(`Erreur d'import: ${e.message}`, "error");
+                }
+                fileInput.value = '';
+            },
+            
+            // Logique d'impression utilisant App.lastQuizResults
+            printResults: () => {
+                if (!App.lastQuizResults) {
+                    App.showToast("Erreur: Données de résultats non trouvées.", "error");
+                    return;
+                }
+                const printHtml = Renderer.renderPrintableResults(App.lastQuizResults);
+                if (!printHtml) {
+                    App.showToast("Erreur: Impossible de générer le rapport.", "error");
+                    return;
+                }
+                const win = window.open('', '_blank');
+                win.document.write(printHtml);
+                win.document.close();
+                win.focus();
+                // Retarder l'impression pour laisser le temps au CSS de charger
+                setTimeout(() => {
+                    win.print();
+                    // win.close(); // On peut laisser l'onglet ouvert
+                }, 500);
+            },
+
+            // Logique d'export des erreurs de session
+            exportSessionErrors: () => {
+                if (!App.lastQuizResults) {
+                    App.showToast("Aucune donnée de session à exporter.", "error");
+                    return;
+                }
+
+                const { userAnswers, settings } = App.lastQuizResults;
+
+                // 1. Filtrer pour ne garder que les erreurs
+                const errors = userAnswers.filter(answer => answer.scoreData.score < 1.0);
+
+                if (errors.length === 0) {
+                    App.showToast("Aucune erreur dans cette session. Bravo !", "success");
+                    return;
+                }
+
+                // 2. Formater les données pour l'export
+                const exportData = errors.map(answer => {
+                    const qcm = answer.qcm;
+                    const scoreData = answer.scoreData;
+                    
+                    // Analyse détaillée des items
+                    const analyse_items = ['A', 'B', 'C', 'D', 'E'].map(letter => {
+                        if (!qcm[letter]) return null; // Ignorer les items vides
+
+                        const isCorrect = qcm.correct.includes(letter);
+                        const isSelected = answer.selection.includes(letter);
+                        let statut = '';
+
+                        if (isCorrect && isSelected) statut = "Bonne réponse (cochée)";
+                        else if (isCorrect && !isSelected) statut = "Erreur (Oubli)";
+                        else if (!isCorrect && isSelected) statut = "Erreur (Incorrect)";
+                        else if (!isCorrect && !isSelected) statut = "Bonne réponse (non cochée)";
+
+                        return {
+                            item: letter,
+                            texte: qcm[letter],
+                            statut: statut,
+                            explication: qcm[`exp_${letter}`] || null
+                        };
+                    }).filter(Boolean); // Retirer les items nulls (vides)
+
+                    return {
+                        id: qcm.id,
+                        chapitre: qcm.chapitre,
+                        question: qcm.question,
+                        annee_acc: qcm.acc_annee || null,
+                        reponse_utilisateur: answer.selection,
+                        reponse_correcte: qcm.correct,
+                        score_obtenu: scoreData.score,
+                        analyse_items: analyse_items,
+                        explication_generale: qcm.explication || null
+                    };
+                });
+
+                // 3. Générer le nom du fichier
+                const dateStr = new Date().toISOString().split('T')[0].replace(/-/g, ''); // YYYYMMDD
+                let chapterTitle = "Multi_Chapitres";
+                
+                if (settings.isTargeted) {
+                     chapterTitle = "Entrainement_Cible";
+                } else if (settings.chapters.length === 1) {
+                    chapterTitle = settings.chapters[0];
+                } else if (settings.chapters.length === 2) {
+                    chapterTitle = settings.chapters.join('-');
+                } else if (settings.chapters.length === 0) {
+                    chapterTitle = "Tous_Chapitres";
+                }
+                
+                // Nettoyer le nom du fichier
+                const safeTitle = chapterTitle.replace(/[^a-z0-9_-]/gi, '_').replace(/_+/g, '_');
+                const filename = `erreurs_${safeTitle}_${dateStr}.json`;
+
+                // 4. Télécharger
+                App._downloadJSON(exportData, filename);
+                App.showToast(`Export de ${errors.length} erreurs terminé.`, "success");
+            }
+        };
+
+        // Démarrer l'application
+        App.init();
+
+    });
+    </script>
+
+</body>
+</html>
